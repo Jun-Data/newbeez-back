@@ -1,0 +1,11 @@
+# newbeez 운영 DB 덤프를 한 번 돈다. newbeez-backup.timer 가 깨운다 — 이 service 는 enable 하지 않는다(certbot-renew 와 같은 틀).
+# 레포 사본: deploy/systemd/newbeez-backup.service  ·  서버: /etc/systemd/system/newbeez-backup.service
+[Unit]
+Description=newbeez MySQL dump (participant_logs)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+User=ec2-user
+ExecStart=/home/ec2-user/newbeez/backup.sh
