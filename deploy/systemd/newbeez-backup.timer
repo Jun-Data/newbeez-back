@@ -1,0 +1,11 @@
+# 매일 18:00 UTC(한국 03:00)에 같은 이름의 newbeez-backup.service 를 깨운다.
+# 레포 사본: deploy/systemd/newbeez-backup.timer  ·  서버: /etc/systemd/system/newbeez-backup.timer
+[Unit]
+Description=Daily newbeez MySQL dump
+
+[Timer]
+OnCalendar=*-*-* 18:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
